@@ -1,13 +1,11 @@
-# How to add the HMM database of the PGAP [(Prokaryotic Genome Annotation Pipeline)](https://github.com/ncbi/pgap)
-
-## Overview
+# Overview
 
 This tutorial will guide you through converting NCBI's PGAP [(Prokaryotic Genome Annotation Pipeline)](https://github.com/ncbi/pgap) HMM data to use with Prokanota.
 First you will need to create a mapping file, and you will need to download and process the actual HMM files themselves.
 We'll do this using simple bash commands.
 
-## Preparing the mapping file
-### What We're Doing
+# 01. Preparing the mapping file
+## What We're Doing
 
 We're downloading a database file from NCBI, extracting the columns we need, and reformatting them into the structure Prokanota expects. The final file will be "tab separated" and have 4 columns (with no header):
 - Accession ID
@@ -19,7 +17,7 @@ Here it's shown using bash commands, but this could be replicated in Excel or Li
 
 ---
 
-### Using bash
+## Using bash
 
 ```bash
 # Step 1: Download the file
@@ -32,7 +30,7 @@ tail -n +2 hmm_PGAP_raw.tsv | cut -f1,2,3 | awk -F'\t' '{print $0"\tNA"}' > PGAP
 rm hmm_PGAP_raw.tsv
 ```
 
-### What Each Part Does
+## What Each Part Does
 
 -  `curl -s "https://ftp.ncbi.nlm.nih.gov/hmm/18.0/hmm_PGAP.tsv"`
     - `curl`: A tool that downloads files from the internet
@@ -55,7 +53,7 @@ rm hmm_PGAP_raw.tsv
     - `>`: Redirects the output to a file instead of displaying it on screen
     - `PGAP_mapping.tsv`: The name of the file created in your current directory
 
-### Running the Command
+## Running the Command
 - Open your terminal
 - Navigate to where you want to save the file: `cd /path/to/your/project`
 - Paste the command and press Enter
@@ -64,21 +62,21 @@ rm hmm_PGAP_raw.tsv
 
 The output should show lines of accession IDs, gene symbols, descriptions, and "NA" values—all separated by tabs with no header row.
 
-## Preparing the database
+# 02. Preparing the database
 
-### What We're Doing
+## What We're Doing
 
 The mapping file tells Prokanota what each HMM is called and what it does, but we also need the actual HMM data itself. This comes from NCBI as a single compiled library file (`.LIB` format), which contains all the Hidden Markov Models that PGAP uses to identify and annotate protein sequences.
 
 We'll download this database file from NCBI's FTP server. The file is relatively large (approximately 2.5 Gb depending on the version), so it may take a minute or two to download depending on your internet connection.
 
-### Using bash
+## Using bash
 
 ```bash
 curl -L -o PGAP_database.LIB https://ftp.ncbi.nlm.nih.gov/hmm/18.0/hmm_PGAP.LIB
 ```
 
-### What Each Part Does
+## What Each Part Does
 
 - `curl -L`
     - `curl`: A tool that downloads files from the internet
@@ -92,7 +90,7 @@ curl -L -o PGAP_database.LIB https://ftp.ncbi.nlm.nih.gov/hmm/18.0/hmm_PGAP.LIB
     - Points to NCBI's FTP server and specifically to version 18.0 of the PGAP HMM library
     - If a newer version is available, you can check the NCBI FTP directory and update the version number accordingly
 
-### Running the Command
+## Running the Command
 
 - Open your terminal
 - Navigate to where you want to save the database file: `cd /path/to/your/project`
@@ -100,7 +98,7 @@ curl -L -o PGAP_database.LIB https://ftp.ncbi.nlm.nih.gov/hmm/18.0/hmm_PGAP.LIB
 - Wait for it to complete (this may take 1–5 minutes depending on your internet speed)
 - You will see a progress bar showing the download percentage
 
-### Verifying the Download
+## Verifying the Download
 
 After the download completes, verify that the file was created successfully:
 
@@ -120,7 +118,7 @@ The output should indicate it's a binary file, confirming the database downloade
 
 ---
 
-## Summary: You Now Have Everything You Need
+# 03. Enabling the database search
 
 You've now prepared both components required to use PGAP HMM data with Prokanota:
 
