@@ -34,26 +34,26 @@ rm hmm_PGAP_raw.tsv
 
 ### What Each Part Does
 
-#### `curl -s "https://ftp.ncbi.nlm.nih.gov/hmm/18.0/hmm_PGAP.tsv"`
-- `curl`: A tool that downloads files from the internet
-- `-s`: Silent mode—shows only errors, not progress information
-- URL: The exact location of the NCBI PGAP database file, specifically to version 18.0. If a newer version is available, you can check the NCBI FTP directory and update the version number accordingly
+-  `curl -s "https://ftp.ncbi.nlm.nih.gov/hmm/18.0/hmm_PGAP.tsv"`
+    - `curl`: A tool that downloads files from the internet
+    - `-s`: Silent mode—shows only errors, not progress information
+    - URL: The exact location of the NCBI PGAP database file, specifically to version 18.0. If a newer version is available, you can check the NCBI FTP directory and update the version number accordingly
 
-#### `tail -n +2`
-- **`tail`**: Shows the end of a file (or with `-n +2`, shows from line 2 onward)
-- This effectively removes the header row
+- `tail -n +2`
+    - **`tail`**: Shows the end of a file (or with `-n +2`, shows from line 2 onward)
+    - This effectively removes the header row
 
-#### `cut -f1,2,3`
-- **`cut`**: Extracts specific columns
-- **`-f1,2,3`**: Means "fields (columns) 1, 2, and 3"
+- `cut -f1,2,3`
+    - **`cut`**: Extracts specific columns
+    - **`-f1,2,3`**: Means "fields (columns) 1, 2, and 3"
 
-#### `awk -F'\t' '{print $0"\tNA"}'`
-- **`$0`**: Refers to the entire line (the 3 columns we just extracted)
-- **`"\tNA"`**: Appends a tab and "NA" to the end
+- `awk -F'\t' '{print $0"\tNA"}'`
+    - **`$0`**: Refers to the entire line (the 3 columns we just extracted)
+    - **`"\tNA"`**: Appends a tab and "NA" to the end
 
-#### `> PGAP_mapping.tsv`
-- `>`: Redirects the output to a file instead of displaying it on screen
-- `PGAP_mapping.tsv`: The name of the file created in your current directory
+- `> PGAP_mapping.tsv`
+    - `>`: Redirects the output to a file instead of displaying it on screen
+    - `PGAP_mapping.tsv`: The name of the file created in your current directory
 
 ### Running the Command
 - Open your terminal
@@ -80,17 +80,17 @@ curl -L -o PGAP_database.LIB https://ftp.ncbi.nlm.nih.gov/hmm/18.0/hmm_PGAP.LIB
 
 ### What Each Part Does
 
-#### `curl -L`
-- `curl`: A tool that downloads files from the internet
-- `-L`: Follows redirects if the server redirects the request to a different location (NCBI's servers sometimes do this)
+- `curl -L`
+    - `curl`: A tool that downloads files from the internet
+    - `-L`: Follows redirects if the server redirects the request to a different location (NCBI's servers sometimes do this)
 
-#### `-o PGAP_database.LIB`
-- `-o`: Specifies the output filename
-- `PGAP_database.LIB`: The name of the file to save on your computer (you can change this to whatever you prefer)
+- `-o PGAP_database.LIB`
+    - `-o`: Specifies the output filename
+    - `PGAP_database.LIB`: The name of the file to save on your computer (you can change this to whatever you prefer)
 
-#### URL: `https://ftp.ncbi.nlm.nih.gov/hmm/18.0/hmm_PGAP.LIB`
-- Points to NCBI's FTP server and specifically to version 18.0 of the PGAP HMM library
-- If a newer version is available, you can check the NCBI FTP directory and update the version number accordingly
+- URL: `https://ftp.ncbi.nlm.nih.gov/hmm/18.0/hmm_PGAP.LIB`
+    - Points to NCBI's FTP server and specifically to version 18.0 of the PGAP HMM library
+    - If a newer version is available, you can check the NCBI FTP directory and update the version number accordingly
 
 ### Running the Command
 
